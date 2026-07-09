@@ -1,0 +1,43 @@
+# Variables de entorno / secretos
+.env
+.env.*
+!.env.example
+
+# Byte-compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribución / empaquetado
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Base de datos local
+db.sqlite3
+db.sqlite3-journal
+
+# Archivos estáticos y de medios generados
+/staticfiles/
+/media/
+
+# Logs
+*.log
+
+# Editores / IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Coverage / tests
+.coverage
+htmlcov/
+.pytest_cache/

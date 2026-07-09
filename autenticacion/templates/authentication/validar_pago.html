@@ -1,0 +1,49 @@
+<form method="POST" enctype="multipart/form-data" action="{% url 'validar_pago_trabajo_social' inscripcion.id %}">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="metodo_pago" class="form-label fw-bold">Método de Pago Realizado:</label>
+        <select name="metodo_pago" id="metodo_pago" class="form-select" required onchange="conmutarCamposPago()">
+            <option value="" disabled selected>-- Selecciona una opción --</option>
+            <option value="EFECTIVO">💵 Efectivo (Requiere adjuntar Boucher)</option>
+            <option value="TRANSFERENCIA">💳 Transferencia / Depósito (Requiere Referencia)</option>
+        </select>
+    </div>
+
+    <div id="grupo_efectivo" class="mb-3 d-none">
+        <label for="voucher_pago" class="form-label fw-bold text-success">Subir Archivo del Boucher:</label>
+        <input type="file" name="voucher_pago" id="voucher_pago" class="form-control" accept="image/*,.pdf">
+        <div class="form-text">Formatos permitidos: Imágenes (JPG, PNG) o PDF.</div>
+    </div>
+
+    <div id="grupo_transferencia" class="mb-3 d-none">
+        <label for="numero_referencia" class="form-label fw-bold text-primary">Número de Referencia Bancaria:</label>
+        <input type="text" name="numero_referencia" id="numero_referencia" class="form-control" placeholder="Ej. TRANS-983265">
+    </div>
+
+    <button type="submit" class="btn btn-success rounded-pill px-4 mt-3">
+        <i class="fa-solid fa-check-double me-2"></i> Validar e Inscribir Alumno
+    </button>
+</form>
+
+<script>
+function conmutarCamposPago() {
+    const metodo = document.getElementById('metodo_pago').value;
+    const grupoEfectivo = document.getElementById('grupo_efectivo');
+    const grupoTransferencia = document.getElementById('grupo_transferencia');
+    const inputVoucher = document.getElementById('voucher_pago');
+    const inputReferencia = document.getElementById('numero_referencia');
+
+    if (metodo === 'EFECTIVO') {
+        grupoEfectivo.classList.remove('d-none');
+        grupoTransferencia.classList.add('d-none');
+        inputVoucher.required = true;
+        inputReferencia.required = false;
+    } else if (metodo === 'TRANSFERENCIA') {
+        grupoTransferencia.classList.remove('d-none');
+        grupoEfectivo.classList.add('d-none');
+        inputReferencia.required = true;
+        inputVoucher.required = false;
+    }
+}
+</script>

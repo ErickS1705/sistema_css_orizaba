@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Expediente - {{ alumno.nombre }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        .navbar-custom { border-bottom: 3px solid #B38E5D; }
+        .expediente-box { background: white; border-radius: 12px; border: 1px solid #e9ecef; padding: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+        .seccion-titulo { color: #006341; font-weight: 700; border-bottom: 2px solid #B38E5D; padding-bottom: 5px; margin-bottom: 20px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.5px; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: #6c757d; font-weight: 600; margin-bottom: 2px; }
+        .meta-value { font-size: 0.95rem; color: #212529; font-weight: 500; }
+        @media print {
+            .no-imprimir { display: none !important; }
+            body { background: white; }
+            .expediente-box { border: none; box-shadow: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-custom bg-white px-4 py-3 shadow-sm no-imprimir">
+        <span class="navbar-brand fw-bold text-success" style="color: #006341 !important;">CSS <span style="color: #B38E5D;">Orizaba</span></span>
+        <div class="d-flex align-items-center gap-2">
+            <button onclick="window.print();" class="btn btn-sm btn-dark rounded-pill px-3"><i class="fa-solid fa-print me-1"></i> Imprimir</button>
+            <a href="{% url 'panel_trabajo_social' %}" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="fa-solid fa-arrow-left me-1"></i> Volver</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="expediente-box">
+            <div class="row align-items-center mb-4 pb-3 border-bottom">
+                <div class="col-md-8">
+                    <span class="badge {% if alumno.nivel_riesgo == 'CRITICO' %}bg-danger{% elif alumno.nivel_riesgo == 'MODERADO' %}bg-warning text-dark{% else %}bg-success{% endif %} mb-2 px-3 py-2 rounded-pill">
+                        Riesgo: {{ alumno.nivel_riesgo }}
+                    </span>
+                    <h2 class="fw-bold m-0" style="color: #006341;">{{ alumno.nombre }} {{ alumno.apellido_paterno }} {{ alumno.apellido_materno }}</h2>
+                    <p class="text-muted m-0 small">Folio Único de Archivo: <code>{{ alumno.folio }}</code></p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <h5 class="fw-bold text-success m-0">TRABAJO SOCIAL</h5>
+                    <small class="text-muted">CSS Orizaba • IMSS</small>
+                </div>
+            </div>
+
+            <div class="seccion-titulo">I. Datos Generales del Alumno</div>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4">
+                    <div class="meta-label">CURP</div>
+                    <div class="meta-value font-monospace">{{ alumno.curp }}</div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="meta-label">Fecha de Nacimiento</div>
+                    <div class="meta-value">{{ alumno.fecha_nacimiento|date:"d / M / Y" }}</div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="meta-label">Sexo / Género</div>
+                    <div class="meta-value">{{ alumno.get_sexo_display|default:alumno.sexo }}</div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="meta-label">Teléfono de Contacto</div>
+                    <div class="meta-value">{{ alumno.telefono|default:"No registrado" }}</div>
+                </div>
+                <div class="col-sm-8">
+                    <div class="meta-label">Dirección / Domicilio</div>
+                    <div class="meta-value">{{ alumno.direccion|default:"No registrada" }}</div>
+                </div>
+            </div>
+
+            <div class="seccion-titulo">II. Régimen de Seguridad Social</div>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4">
+                    <div class="meta-label">¿Es Derechohabiente?</div>
+                    <div class="meta-value">
+                        {% if alumno.es_derechohabiente %}
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> Sí (Afiliado IMSS)
+                        {% else %}
+                            <i class="fa-solid fa-circle-xmark text-secondary me-1"></i> No (Público General)
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="meta-label">Número de Seguridad Social (NSS)</div>
+                    <div class="meta-value font-monospace">{{ alumno.nss|default:"N/A" }}</div>
+                </div>
+            </div>
+
+            <div class="seccion-titulo">III. Diagnóstico de Trabajo Social</div>
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <div class="meta-label">Notas Clínicas / Socioeconómicas / Observaciones</div>
+                    <div class="meta-value bg-light p-3 rounded border-start border-3 border-success" style="white-space: pre-wrap;">{{ alumno.observaciones|default:"Sin notas de diagnóstico adicionales en el expediente." }}</div>
+                </div>
+            </div>
+
+            <div class="row mt-5 pt-3 border-top text-muted small">
+                <div class="col-sm-6">
+                    <i class="fa-regular fa-calendar-plus me-1"></i> Fecha de ingreso al CSS: {{ alumno.fecha_registro|date:"d/m/Y H:i" }}
+                </div>
+                <div class="col-sm-6 text-sm-end">
+                    <i class="fa-regular fa-user me-1"></i> Archivó: 
+                    {% if alumno.registrado_por %}
+                        {{ alumno.registrado_por.get_full_name|default:alumno.registrado_por.username }}
+                    {% else %}
+                        <span class="text-muted fst-italic">No especificado</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

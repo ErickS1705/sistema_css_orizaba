@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - CSS Orizaba</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Fondo completamente blanco */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #ffffff; 
+            color: #006341; 
+        }
+        
+        /* Navbar blanca con borde inferior dorado */
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 3px solid #B38E5D;
+        }
+        
+        .brand-title { font-weight: 700; color: #006341; font-size: 1.8rem; }
+        .brand-subtitle { color: #B38E5D; }
+        
+        /* Títulos en Dorado */
+        .title-gold {
+            color: #B38E5D !important;
+            font-weight: 600;
+        }
+
+        .text-imss { color: #006341 !important; }
+        
+        /* Tarjetas discretas sobre fondo blanco */
+        .card-stat { 
+            border: 1px solid #e9ecef; 
+            border-radius: 12px; 
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            padding: 24px;
+        }
+
+        /* Tabla discreta con mucho espaciado (padding) */
+        .table-discret {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .table-discret th {
+            color: #B38E5D;
+            font-weight: 600;
+            border-bottom: 2px solid #f1f3f5;
+            padding: 16px 24px; /* Mayor espaciado */
+        }
+        .table-discret td {
+            padding: 18px 24px; /* Mayor espaciado */
+            border-bottom: 1px solid #f1f3f5;
+            color: #006341;
+        }
+        .table-discret tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .btn-logout {
+            color: #006341;
+            border: 1.5px solid #006341;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-logout:hover {
+            background-color: #006341;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-custom px-4 py-3 shadow-sm">
+        <div class="container-fluid">
+            <span class="brand-title">CSS <span class="brand-subtitle">Orizaba</span></span>
+            <div class="d-flex align-items-center ms-auto">
+                <span class="me-4 fw-semibold text-imss"><i class="fa-solid fa-user-shield me-2"></i>Admin: {{ user.matricula }}</span>
+                <a href="{% url 'logout' %}" class="btn btn-logout btn-sm px-3">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row mb-5">
+            <div class="col">
+                <h2 class="title-gold mb-1">Panel de Control General</h2>
+                <p class="text-muted">Bienvenido al núcleo de administración del sistema.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card card-stat">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted small fw-semibold text-uppercase mb-1">Usuarios</h6>
+                            <h3 class="fw-bold mb-0 text-imss">Activos</h3>
+                        </div>
+                        <div class="fs-1 text-imss"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-stat">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted small fw-semibold text-uppercase mb-1">Base de Datos</h6>
+                            <h3 class="fw-bold mb-0 text-imss">PostgreSQL</h3>
+                        </div>
+                        <div class="fs-1 text-imss"><i class="fa-solid fa-database"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-stat">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted small fw-semibold text-uppercase mb-1">Seguridad</h6>
+                            <h3 class="fw-bold mb-0 text-imss">Óptimo</h3>
+                        </div>
+                        <div class="fs-1 text-imss"><i class="fa-solid fa-shield-halved"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-stat mt-4">
+            <h5 class="title-gold mb-4"><i class="fa-solid fa-address-book me-2"></i>Directorio Operativo de Cuentas</h5>
+            <div class="table-responsive">
+                <table class="table-discret">
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Nombre de Usuario</th>
+                            <th>Rol Asignado</th>
+                            <th>Estatus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">{{ user.matricula }}</td>
+                            <td>{{ user.username }}</td>
+                            <td><span class="badge bg-light text-success border border-success px-3 py-1 rounded-pill">Administrador</span></td>
+                            <td><small class="text-muted"><i class="fa-solid fa-circle text-success me-1"></i> Activo</small></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">TS2026</td>
+                            <td>Trabajador Social</td>
+                            <td><span class="badge bg-light text-success border border-success px-3 py-1 rounded-pill">Trabajo Social</span></td>
+                            <td><small class="text-muted"><i class="fa-solid fa-circle text-success me-1"></i> Activo</small></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">DOC2026</td>
+                            <td>Docente de Prueba</td>
+                            <td><span class="badge bg-light text-success border border-success px-3 py-1 rounded-pill">Docente</span></td>
+                            <td><small class="text-muted"><i class="fa-solid fa-circle text-success me-1"></i> Activo</small></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

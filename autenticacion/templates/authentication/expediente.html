@@ -1,0 +1,29 @@
+<div class="card p-4 bg-white shadow-sm mt-4 border-start border-4 border-success">
+    <h5 class="fw-bold text-success mb-3"><i class="fa-solid fa-receipt me-2"></i>Información de Pago Validada</h5>
+    
+    <p><strong>Forma de Pago:</strong> 
+        <span class="badge {% if inscripcion.metodo_pago == 'EFECTIVO' %}bg-success{% else %}bg-primary{% endif %} text-white px-3 py-2 rounded-pill">
+            {{ inscripcion.get_metodo_pago_display }}
+        </span>
+    </p>
+
+    {% if inscripcion.metodo_pago == 'EFECTIVO' %}
+        <p><strong>Comprobante de Caja (Boucher):</strong></p>
+        {% if inscripcion.voucher_pago %}
+            <a href="{{ inscripcion.voucher_pago.url }}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill">
+                <i class="fa-solid fa-file-invoice-dollar me-2"></i> Ver Boucher Adjunto
+            </a>
+        {% else %}
+            <span class="text-danger small"><i class="fa-solid fa-circle-exclamation me-1"></i> Archivo no encontrado.</span>
+        {% endif %}
+
+    {% elif inscripcion.metodo_pago == 'TRANSFERENCIA' %}
+        <p><strong>Número de Referencia / Folio:</strong> 
+            <span class="font-monospace fw-bold fs-6 text-dark bg-light px-3 py-1 border rounded">
+                {{ inscripcion.numero_referencia }}
+            </span>
+        </p>
+    {% else %}
+        <p class="text-muted italic">Este expediente no cuenta con un registro de pago asentado.</p>
+    {% endif %}
+</div>
